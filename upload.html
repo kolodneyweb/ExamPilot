@@ -25,7 +25,7 @@
 
   <main>
     <h1 class="page-title">העלאת חומרי לימוד</h1>
-    <p class="page-intro">הוסיפו מבחן עבר או סיכום למאגר המשותף. כל השדות הם שדות חובה.</p>
+    <p class="page-intro">הוסיפו מבחן עבר, סיכום או דף נוסחאות למאגר המשותף. כל השדות הם שדות חובה.</p>
 
     <section class="card">
       <form id="upload-form">
@@ -36,6 +36,7 @@
               <option value="">בחירת סוג</option>
               <option value="exam">מבחן עבר</option>
               <option value="summary">סיכום</option>
+              <option value="formula">דף נוסחאות</option>
             </select>
             <span class="error" id="upload-type-error"></span>
           </div>
@@ -57,15 +58,15 @@
             <span class="error" id="upload-lecturer-error"></span>
           </div>
           <div class="field">
-            <label for="upload-semester">סמסטר</label>
-            <select id="upload-semester">
-              <option value="">בחירת סמסטר</option>
+            <label for="upload-period" id="upload-period-label">סמסטר / מועד</label>
+            <select id="upload-period">
+              <option value="">קודם בחרו סוג חומר</option>
             </select>
-            <span class="error" id="upload-semester-error"></span>
+            <span class="error" id="upload-period-error"></span>
           </div>
           <div class="field">
-            <label for="upload-description">תיאור</label>
-            <input type="text" id="upload-description" placeholder="למשל מועד א' או סיכום הרצאות">
+            <label for="upload-description" id="upload-description-label">תיאור</label>
+            <input type="text" id="upload-description" placeholder="למשל סיכום הרצאות">
             <span class="error" id="upload-description-error"></span>
           </div>
         </div>

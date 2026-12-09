@@ -6,14 +6,13 @@
 
 /* ---------- Filling select boxes ---------- */
 
-// Adds an <option> for every value in the list to the select box
-function fillSelect(selectId, values) {
-  var select = document.getElementById(selectId);
-  var html = select.innerHTML; // keep the first "all" / "choose" option
+// Fills a select box: a first option (value "") and then every value in the list
+function fillSelect(selectId, firstText, values) {
+  var html = "<option value=\"\">" + firstText + "</option>";
   for (var value of values) {
     html += "<option value=\"" + value + "\">" + value + "</option>";
   }
-  select.innerHTML = html;
+  document.getElementById(selectId).innerHTML = html;
 }
 
 // Returns a list of the lecturers of one material type, without repeats
@@ -27,11 +26,19 @@ function getLecturers(type) {
   return lecturers;
 }
 
+// The name of the period field: exam session for exams, semester for the rest
+function periodName(type) {
+  if (type === "exam") {
+    return "מועד";
+  }
+  return "סמסטר";
+}
+
 /* ---------- Search and filter ---------- */
 
 // Returns only the materials of the given type that match all search fields.
 // An empty search field means "do not filter by this field".
-function filterMaterials(type, courseText, lecturer, semester) {
+function filterMaterials(type, courseText, lecturer, period) {
   var found = [];
   for (var item of materials) {
     var typeOk = item.type === type;
@@ -39,9 +46,9 @@ function filterMaterials(type, courseText, lecturer, semester) {
       item.courseNumber.includes(courseText) ||
       item.courseName.includes(courseText);
     var lecturerOk = lecturer === "" || item.lecturer === lecturer;
-    var semesterOk = semester === "" || item.semester === semester;
+    var periodOk = period === "" || item.period === period;
 
-    if (typeOk && courseOk && lecturerOk && semesterOk) {
+    if (typeOk && courseOk && lecturerOk && periodOk) {
       found.push(item);
     }
   }
@@ -52,24 +59,21 @@ function filterMaterials(type, courseText, lecturer, semester) {
 
 // Builds the HTML of one result card
 function materialCardHtml(item) {
-  var tagClass = "tag";
-  var tagText = "מבחן";
-  if (item.type === "summary") {
-    tagClass = "tag summary";
-    tagText = "סיכום";
-  }
-
+  var tagClass = "tag " + item.type;
   var cardClass = "result-card";
   if (item.isNew) {
     cardClass = "result-card new-item";
   }
 
+  // Exams show "מועד א' · 2026", the rest show "semester · description"
+  var periodLine = item.period + " · " + item.description;
+
   return "<article class=\"" + cardClass + "\">" +
-    "<span class=\"" + tagClass + "\">" + tagText + "</span>" +
+    "<span class=\"" + tagClass + "\">" + materialTypes[item.type] + "</span>" +
     "<h3>" + item.courseName + "</h3>" +
     "<p>מספר קורס: " + item.courseNumber + "</p>" +
     "<p>מרצה: " + item.lecturer + "</p>" +
-    "<p>" + item.semester + " · " + item.description + "</p>" +
+    "<p>" + periodLine + "</p>" +
     "<div class=\"actions\">" +
     "<button type=\"button\" class=\"btn small view-btn\">צפייה</button>" +
     "<button type=\"button\" class=\"btn small secondary download-btn\">הורדה</button>" +
@@ -113,25 +117,37 @@ function showMaterials(list, resultsId, countId) {
   }
 }
 
-// Connects a search form (course text, lecturer, semester) to a results list.
-// prefix is the start of the element ids, for example "exam" or "summary".
-function setupSearch(type, prefix) {
+// Fills the lecturer and period select boxes of a search form for one type
+function fillSearchFilters(prefix, type) {
+  fillSelect(prefix + "-lecturer", "כל המרצים", getLecturers(type));
+  if (type === "exam") {
+    fillSelect(prefix + "-period", "כל המועדים", examSessions);
+  } else {
+    fillSelect(prefix + "-period", "כל הסמסטרים", materialSemesters);
+  }
+  document.getElementById(prefix + "-period-label").innerHTML = periodName(type);
+}
+
+// Connects a search form (course text, lecturer, period) to a results list.
+// prefix is the start of the element ids, for example "exam".
+// getType is a function that returns the material type to show right now.
+// Returns the search function, so the page can search again later.
+function setupSearch(prefix, getType) {
   var courseInput = document.getElementById(prefix + "-course");
   var lecturerSelect = document.getElementById(prefix + "-lecturer");
-  var semesterSelect = document.getElementById(prefix + "-semester");
+  var periodSelect = document.getElementById(prefix + "-period");
 
-  fillSelect(prefix + "-lecturer", getLecturers(type));
-  fillSelect(prefix + "-semester", materialSemesters);
+  fillSearchFilters(prefix, getType());
 
   function runSearch() {
-    var list = filterMaterials(type, courseInput.value,
-      lecturerSelect.value, semesterSelect.value);
+    var list = filterMaterials(getType(), courseInput.value,
+      lecturerSelect.value, periodSelect.value);
     showMaterials(list, prefix + "-results", prefix + "-count");
   }
 
   document.getElementById(prefix + "-search-btn").addEventListener("click", runSearch);
   lecturerSelect.addEventListener("change", runSearch);
-  semesterSelect.addEventListener("change", runSearch);
+  periodSelect.addEventListener("change", runSearch);
 
   // Pressing Enter in the course field also searches
   courseInput.addEventListener("keydown", function (event) {
@@ -143,12 +159,12 @@ function setupSearch(type, prefix) {
   document.getElementById(prefix + "-clear-btn").addEventListener("click", function () {
     courseInput.value = "";
     lecturerSelect.value = "";
-    semesterSelect.value = "";
+    periodSelect.value = "";
     runSearch();
   });
 
   runSearch(); // show everything when the page opens
-  return runSearch; // so the page can search again after an upload
+  return runSearch;
 }
 
 /* ---------- Upload form validation ---------- */
@@ -181,6 +197,42 @@ function isValidCourseNumber(text) {
   return true;
 }
 
+// A year must have 4 digits and be between 2000 and 2030
+function isValidYear(text) {
+  if (text.length !== 4) {
+    return false;
+  }
+  for (var char of text) {
+    if (!"0123456789".includes(char)) {
+      return false;
+    }
+  }
+  return Number(text) >= 2000 && Number(text) <= 2030;
+}
+
+// Updates the period and description fields of an upload form to fit the
+// chosen material type: exams get an exam session and a year,
+// summaries and formula sheets get a semester and a description.
+function updateUploadFields(prefix) {
+  var type = document.getElementById(prefix + "-type").value;
+  if (type === "") {
+    fillSelect(prefix + "-period", "קודם בחרו סוג חומר", []);
+    document.getElementById(prefix + "-period-label").innerHTML = "סמסטר / מועד";
+  } else {
+    fillSelect(prefix + "-period", "בחירת " + periodName(type), periodsFor(type));
+    document.getElementById(prefix + "-period-label").innerHTML = periodName(type);
+  }
+
+  var description = document.getElementById(prefix + "-description");
+  if (type === "exam") {
+    document.getElementById(prefix + "-description-label").innerHTML = "שנת המבחן";
+    description.placeholder = "למשל 2026";
+  } else {
+    document.getElementById(prefix + "-description-label").innerHTML = "תיאור";
+    description.placeholder = "למשל סיכום הרצאות";
+  }
+}
+
 // Returns the extension of a file name, for example ".pdf"
 // (everything from the last "." to the end of the name)
 function getExtension(fileName) {
@@ -200,7 +252,7 @@ function getExtension(fileName) {
 // Returns a new Material when everything is valid, or null when not.
 // prefix is the start of the element ids, for example "upload".
 function readUploadForm(prefix) {
-  var fields = ["course-name", "course-number", "lecturer", "semester", "type", "description", "file"];
+  var fields = ["course-name", "course-number", "lecturer", "period", "type", "description", "file"];
   var values = {};
   var valid = true;
 
@@ -228,8 +280,8 @@ function readUploadForm(prefix) {
     valid = false;
   }
 
-  if (values["semester"] === "") {
-    setFieldError(prefix + "-semester", "יש לבחור סמסטר");
+  if (values["period"] === "") {
+    setFieldError(prefix + "-period", "יש לבחור " + periodName(values["type"]));
     valid = false;
   }
 
@@ -238,8 +290,14 @@ function readUploadForm(prefix) {
     valid = false;
   }
 
-  if (values["description"] === "") {
-    setFieldError(prefix + "-description", "יש להזין תיאור קצר, למשל מועד א' או סיכום הרצאות");
+  if (values["type"] === "exam") {
+    // for an exam the description field holds the year of the exam
+    if (!isValidYear(values["description"])) {
+      setFieldError(prefix + "-description", "יש להזין שנה בת 4 ספרות, למשל 2026");
+      valid = false;
+    }
+  } else if (values["description"] === "") {
+    setFieldError(prefix + "-description", "יש להזין תיאור קצר, למשל סיכום הרצאות");
     valid = false;
   }
 
@@ -256,7 +314,7 @@ function readUploadForm(prefix) {
   }
 
   var item = new Material(values["type"], values["course-name"], values["course-number"],
-    values["lecturer"], values["semester"], values["description"]);
+    values["lecturer"], values["period"], values["description"]);
   item.isNew = true; // so the new card is highlighted
   return item;
 }
@@ -276,7 +334,7 @@ function showFormMessage(messageId, isSuccess, text) {
 
 // Empties all the fields of the upload form after a successful upload
 function resetUploadForm(prefix, keepType) {
-  var fields = ["course-name", "course-number", "lecturer", "semester", "description", "file"];
+  var fields = ["course-name", "course-number", "lecturer", "period", "description", "file"];
   for (var name of fields) {
     document.getElementById(prefix + "-" + name).value = "";
   }

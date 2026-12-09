@@ -44,8 +44,26 @@
       </div>
     </section>
 
+    <!-- Calendar: one month at a time, the exams inside their day -->
     <section class="card">
-      <h2 id="schedule-title">המבחנים שלי</h2>
+      <div class="calendar-top">
+        <button type="button" id="prev-month" class="btn small secondary">&rarr; חודש קודם</button>
+        <h2 id="month-title">לוח שנה</h2>
+        <button type="button" id="next-month" class="btn small secondary">חודש הבא &larr;</button>
+      </div>
+      <div class="legend">
+        <span class="chip degree">מבחן של התואר</span>
+        <span class="chip management">משותף לחטיבת הניהול</span>
+        <span class="chip all">מבחן קורסי (כל המגמות)</span>
+      </div>
+      <div class="calendar" id="calendar">
+        <!-- created by schedule.js -->
+      </div>
+    </section>
+
+    <!-- List of the exams, under the calendar -->
+    <section class="card">
+      <h2 id="schedule-title">רשימת המבחנים</h2>
       <p id="next-exam" class="note"></p>
       <div class="table-wrap">
         <table>
@@ -54,6 +72,7 @@
               <th>קורס</th>
               <th>מספר</th>
               <th>מרצה</th>
+              <th>שייך ל</th>
               <th>תאריך</th>
               <th>שעה</th>
               <th>זמן שנותר</th>
@@ -61,12 +80,12 @@
           </thead>
           <tbody id="schedule-body">
             <tr>
-              <td colspan="6" class="empty-state">בחרו תואר וסמסטר כדי להציג את המבחנים.</td>
+              <td colspan="7" class="empty-state">בחרו תואר וסמסטר כדי להציג את המבחנים.</td>
             </tr>
           </tbody>
         </table>
       </div>
-      <p class="note">מועדי המבחנים מוזנים ומעודכנים על ידי מנהל האתר.</p>
+      <p class="note">מועדי המבחנים מוזנים ומעודכנים על ידי מנהל האתר. תלמידי ניהול מערכות מידע ופוליטיקה וממשל (חטיבת הניהול) רואים גם את המבחנים המשותפים לחטיבה, וכל התארים רואים את המבחנים הקורסיים.</p>
     </section>
   </main>
 

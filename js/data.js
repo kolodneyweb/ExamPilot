@@ -20,9 +20,22 @@ var semesters = {
   b: "סמסטר ב' תשפ\"ז"
 };
 
+// Who takes an exam. An exam can belong to one degree, be shared by the
+// two degrees of the management division, or be taken by the whole track.
+var audiences = {
+  is: "ניהול מערכות מידע",
+  politics: "פוליטיקה וממשל",
+  cs: "מדעי המחשב",
+  management: "משותף לחטיבת הניהול",   // information systems + politics
+  all: "מבחן קורסי (כל המגמות)"        // the whole Kurs Tayas track
+};
+
+// The degrees that belong to the management division
+var managementDegrees = ["is", "politics"];
+
 // Constructor function for one exam in the schedule
-function Exam(degree, semester, courseName, courseNumber, lecturer, date, time) {
-  this.degree = degree;             // key from the degrees object
+function Exam(audience, semester, courseName, courseNumber, lecturer, date, time) {
+  this.audience = audience;         // key from the audiences object
   this.semester = semester;         // key from the semesters object
   this.courseName = courseName;
   this.courseNumber = courseNumber;
@@ -31,43 +44,65 @@ function Exam(degree, semester, courseName, courseNumber, lecturer, date, time) 
   this.time = time;                 // "HH:MM"
 }
 
-// Exam schedule (ordered by date inside each degree and semester)
+// Exam schedule, ordered by date
 var exams = [
+  new Exam("all", "a", "אנגלית אקדמית - מתקדמים", "154-1-0021", "גב' רות שפירא", "2027-01-21", "09:00"),
   new Exam("is", "a", "מבוא למערכות מידע", "202-1-1011", "ד\"ר נועה לוי", "2027-01-24", "09:00"),
-  new Exam("is", "a", "מבוא לתכנות", "202-1-1021", "ד\"ר אבי כהן", "2027-01-31", "09:00"),
-  new Exam("is", "a", "בניית מערכות מבוססות Web", "202-1-2041", "ד\"ר מיכל ברק", "2027-02-07", "13:00"),
-  new Exam("is", "a", "סטטיסטיקה א'", "202-1-1031", "פרופ' יוסי מזרחי", "2027-02-14", "09:00"),
-  new Exam("is", "b", "מסדי נתונים", "202-1-2051", "ד\"ר נועה לוי", "2027-06-27", "09:00"),
-  new Exam("is", "b", "ניתוח ועיצוב מערכות", "202-1-2061", "ד\"ר רון שגיא", "2027-07-04", "13:00"),
-  new Exam("is", "b", "סטטיסטיקה ב'", "202-1-1032", "פרופ' יוסי מזרחי", "2027-07-11", "09:00"),
-
   new Exam("politics", "a", "מבוא למדע המדינה", "151-1-1001", "פרופ' דנה אורן", "2027-01-25", "09:00"),
-  new Exam("politics", "a", "תולדות המחשבה המדינית", "151-1-1011", "ד\"ר עמית גל", "2027-02-01", "13:00"),
-  new Exam("politics", "a", "שיטות מחקר", "151-1-1021", "ד\"ר שירה פרץ", "2027-02-10", "09:00"),
-  new Exam("politics", "b", "מערכת הממשל בישראל", "151-1-2001", "פרופ' דנה אורן", "2027-06-28", "09:00"),
-  new Exam("politics", "b", "יחסים בינלאומיים", "151-1-2011", "ד\"ר עמית גל", "2027-07-06", "13:00"),
-  new Exam("politics", "b", "מדיניות ציבורית", "151-1-2021", "ד\"ר שירה פרץ", "2027-07-13", "09:00"),
-
   new Exam("cs", "a", "מבוא למדעי המחשב", "201-1-1011", "ד\"ר אורי שמש", "2027-01-26", "09:00"),
+  new Exam("management", "a", "מבוא לכלכלה", "142-1-1001", "ד\"ר יעל רוזן", "2027-01-28", "13:00"),
+  new Exam("is", "a", "מבוא לתכנות", "202-1-1021", "ד\"ר אבי כהן", "2027-01-31", "09:00"),
+  new Exam("politics", "a", "תולדות המחשבה המדינית", "151-1-1011", "ד\"ר עמית גל", "2027-02-01", "13:00"),
   new Exam("cs", "a", "חשבון אינפיניטסימלי 1", "201-1-1021", "פרופ' רחל אדלר", "2027-02-02", "09:00"),
+  new Exam("all", "a", "מנהיגות ופיקוד", "154-1-0031", "סא\"ל (מיל') איתן ברק", "2027-02-04", "09:00"),
+  new Exam("is", "a", "בניית מערכות מבוססות Web", "202-1-2041", "ד\"ר מיכל ברק", "2027-02-07", "13:00"),
   new Exam("cs", "a", "מתמטיקה בדידה", "201-1-1031", "ד\"ר גיל נחום", "2027-02-09", "13:00"),
+  new Exam("management", "a", "סטטיסטיקה א'", "202-1-1031", "פרופ' יוסי מזרחי", "2027-02-11", "09:00"),
   new Exam("cs", "a", "אלגברה לינארית", "201-1-1041", "פרופ' רחל אדלר", "2027-02-16", "09:00"),
+
+  new Exam("all", "b", "כתיבה אקדמית", "154-1-0041", "ד\"ר ליאת מור", "2027-06-24", "09:00"),
+  new Exam("is", "b", "מסדי נתונים", "202-1-2051", "ד\"ר נועה לוי", "2027-06-27", "09:00"),
+  new Exam("politics", "b", "מערכת הממשל בישראל", "151-1-2001", "פרופ' דנה אורן", "2027-06-28", "09:00"),
   new Exam("cs", "b", "מבני נתונים", "201-1-2011", "ד\"ר אורי שמש", "2027-06-29", "09:00"),
+  new Exam("management", "b", "יסודות הניהול", "142-1-2001", "ד\"ר יעל רוזן", "2027-07-01", "13:00"),
+  new Exam("is", "b", "ניתוח ועיצוב מערכות", "202-1-2061", "ד\"ר רון שגיא", "2027-07-04", "13:00"),
+  new Exam("politics", "b", "יחסים בינלאומיים", "151-1-2011", "ד\"ר עמית גל", "2027-07-06", "13:00"),
   new Exam("cs", "b", "תכנות מונחה עצמים", "201-1-2021", "ד\"ר גיל נחום", "2027-07-07", "13:00"),
+  new Exam("management", "b", "סטטיסטיקה ב'", "202-1-1032", "פרופ' יוסי מזרחי", "2027-07-11", "09:00"),
   new Exam("cs", "b", "חשבון אינפיניטסימלי 2", "201-1-1022", "פרופ' רחל אדלר", "2027-07-14", "09:00")
 ];
 
-// Constructor function for one study material (a past exam or a summary)
-function Material(type, courseName, courseNumber, lecturer, semester, description) {
-  this.type = type;                 // "exam" or "summary"
+// Returns true when a student of this degree takes this exam
+function examIsForDegree(exam, degree) {
+  if (exam.audience === "all" || exam.audience === degree) {
+    return true;
+  }
+  return exam.audience === "management" && managementDegrees.includes(degree);
+}
+
+// Constructor function for one study material
+// (a past exam, a summary or a formula sheet)
+function Material(type, courseName, courseNumber, lecturer, period, description) {
+  this.type = type;                 // "exam", "summary" or "formula"
   this.courseName = courseName;
   this.courseNumber = courseNumber;
   this.lecturer = lecturer;
-  this.semester = semester;         // for example "סמסטר א' 2026"
-  this.description = description;   // for example "מועד א'" or "סיכום הרצאות"
+  this.period = period;             // exams: the exam session (מועד א'/ב'/ג')
+                                    // summaries and formula sheets: the semester
+  this.description = description;   // exams: the year; others: a short description
 }
 
-// Semesters that materials can belong to (search filter and upload form)
+// Names of the material types
+var materialTypes = {
+  exam: "מבחן עבר",
+  summary: "סיכום",
+  formula: "דף נוסחאות"
+};
+
+// Exam sessions (used for past exams instead of semesters)
+var examSessions = ["מועד א'", "מועד ב'", "מועד ג'"];
+
+// Semesters (used for summaries and formula sheets)
 var materialSemesters = [
   "סמסטר א' 2026",
   "סמסטר ב' 2025",
@@ -76,26 +111,41 @@ var materialSemesters = [
   "סמסטר א' 2024"
 ];
 
-// Shared library of past exams and summaries
+// Returns the list of periods that fits a material type
+function periodsFor(type) {
+  if (type === "exam") {
+    return examSessions;
+  }
+  return materialSemesters;
+}
+
+// Shared library of past exams, summaries and formula sheets
 var materials = [
-  new Material("exam", "מבוא לתכנות", "202-1-1021", "ד\"ר אבי כהן", "סמסטר א' 2026", "מועד א'"),
-  new Material("exam", "מבוא לתכנות", "202-1-1021", "ד\"ר אבי כהן", "סמסטר א' 2026", "מועד ב'"),
-  new Material("exam", "מבוא לתכנות", "202-1-1021", "ד\"ר אבי כהן", "סמסטר א' 2025", "מועד א'"),
-  new Material("exam", "מבוא למערכות מידע", "202-1-1011", "ד\"ר נועה לוי", "סמסטר א' 2025", "מועד א'"),
-  new Material("exam", "מסדי נתונים", "202-1-2051", "ד\"ר נועה לוי", "סמסטר ב' 2025", "מועד א'"),
-  new Material("exam", "סטטיסטיקה א'", "202-1-1031", "פרופ' יוסי מזרחי", "סמסטר א' 2024", "מועד ב'"),
-  new Material("exam", "מבוא למדע המדינה", "151-1-1001", "פרופ' דנה אורן", "סמסטר א' 2026", "מועד א'"),
-  new Material("exam", "יחסים בינלאומיים", "151-1-2011", "ד\"ר עמית גל", "סמסטר ב' 2024", "מועד א'"),
-  new Material("exam", "מבוא למדעי המחשב", "201-1-1011", "ד\"ר אורי שמש", "סמסטר א' 2026", "מועד א'"),
-  new Material("exam", "מבני נתונים", "201-1-2011", "ד\"ר אורי שמש", "סמסטר ב' 2025", "מועד ב'"),
-  new Material("exam", "אלגברה לינארית", "201-1-1041", "פרופ' רחל אדלר", "סמסטר א' 2025", "מועד א'"),
+  new Material("exam", "מבוא לתכנות", "202-1-1021", "ד\"ר אבי כהן", "מועד א'", "2026"),
+  new Material("exam", "מבוא לתכנות", "202-1-1021", "ד\"ר אבי כהן", "מועד ב'", "2026"),
+  new Material("exam", "מבוא לתכנות", "202-1-1021", "ד\"ר אבי כהן", "מועד ג'", "2025"),
+  new Material("exam", "מבוא למערכות מידע", "202-1-1011", "ד\"ר נועה לוי", "מועד א'", "2025"),
+  new Material("exam", "מסדי נתונים", "202-1-2051", "ד\"ר נועה לוי", "מועד א'", "2025"),
+  new Material("exam", "סטטיסטיקה א'", "202-1-1031", "פרופ' יוסי מזרחי", "מועד ב'", "2024"),
+  new Material("exam", "מבוא לכלכלה", "142-1-1001", "ד\"ר יעל רוזן", "מועד א'", "2026"),
+  new Material("exam", "מבוא למדע המדינה", "151-1-1001", "פרופ' דנה אורן", "מועד א'", "2026"),
+  new Material("exam", "יחסים בינלאומיים", "151-1-2011", "ד\"ר עמית גל", "מועד ג'", "2024"),
+  new Material("exam", "מבוא למדעי המחשב", "201-1-1011", "ד\"ר אורי שמש", "מועד א'", "2026"),
+  new Material("exam", "מבני נתונים", "201-1-2011", "ד\"ר אורי שמש", "מועד ב'", "2025"),
+  new Material("exam", "אלגברה לינארית", "201-1-1041", "פרופ' רחל אדלר", "מועד א'", "2025"),
+  new Material("exam", "אנגלית אקדמית - מתקדמים", "154-1-0021", "גב' רות שפירא", "מועד ב'", "2026"),
 
   new Material("summary", "מבוא לתכנות", "202-1-1021", "ד\"ר אבי כהן", "סמסטר א' 2026", "סיכום הרצאות מלא"),
-  new Material("summary", "מבוא למערכות מידע", "202-1-1011", "ד\"ר נועה לוי", "סמסטר א' 2026", "דף נוסחאות ומושגים"),
+  new Material("summary", "מבוא למערכות מידע", "202-1-1011", "ד\"ר נועה לוי", "סמסטר א' 2026", "מושגי יסוד"),
   new Material("summary", "סטטיסטיקה א'", "202-1-1031", "פרופ' יוסי מזרחי", "סמסטר א' 2025", "סיכום תרגולים"),
   new Material("summary", "מסדי נתונים", "202-1-2051", "ד\"ר נועה לוי", "סמסטר ב' 2025", "סיכום SQL"),
   new Material("summary", "תולדות המחשבה המדינית", "151-1-1011", "ד\"ר עמית גל", "סמסטר א' 2026", "סיכום קריאת חובה"),
   new Material("summary", "מערכת הממשל בישראל", "151-1-2001", "פרופ' דנה אורן", "סמסטר ב' 2024", "סיכום לקראת מבחן"),
   new Material("summary", "מתמטיקה בדידה", "201-1-1031", "ד\"ר גיל נחום", "סמסטר א' 2026", "סיכום הרצאות"),
-  new Material("summary", "חשבון אינפיניטסימלי 1", "201-1-1021", "פרופ' רחל אדלר", "סמסטר א' 2025", "משפטים והוכחות")
+
+  new Material("formula", "סטטיסטיקה א'", "202-1-1031", "פרופ' יוסי מזרחי", "סמסטר א' 2026", "דף נוסחאות למבחן"),
+  new Material("formula", "סטטיסטיקה ב'", "202-1-1032", "פרופ' יוסי מזרחי", "סמסטר ב' 2025", "התפלגויות ומבחני השערות"),
+  new Material("formula", "מבוא לכלכלה", "142-1-1001", "ד\"ר יעל רוזן", "סמסטר א' 2025", "נוסחאות היצע וביקוש"),
+  new Material("formula", "חשבון אינפיניטסימלי 1", "201-1-1021", "פרופ' רחל אדלר", "סמסטר א' 2025", "נגזרות ואינטגרלים"),
+  new Material("formula", "אלגברה לינארית", "201-1-1041", "פרופ' רחל אדלר", "סמסטר א' 2026", "משפטים ונוסחאות")
 ];

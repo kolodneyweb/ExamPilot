@@ -7,8 +7,12 @@
 // The materials that were uploaded since the page was opened
 var uploadedNow = [];
 
-fillSelect("upload-semester", materialSemesters);
 document.getElementById("uploaded-count").innerHTML = "עדיין לא הועלו חומרים.";
+
+// Exams need an exam session and a year; summaries and formula sheets need a semester
+document.getElementById("upload-type").addEventListener("change", function () {
+  updateUploadFields("upload");
+});
 
 document.getElementById("upload-btn").addEventListener("click", function () {
   var newItem = readUploadForm("upload");
@@ -22,13 +26,10 @@ document.getElementById("upload-btn").addEventListener("click", function () {
   materials.push(newItem);
   uploadedNow.push(newItem);
 
-  var typeName = "המבחן";
-  if (newItem.type === "summary") {
-    typeName = "הסיכום";
-  }
   showFormMessage("upload-message", true,
-    typeName + " בקורס " + newItem.courseName + " הועלה בהצלחה למאגר!");
+    materialTypes[newItem.type] + " בקורס " + newItem.courseName + " הועלה בהצלחה למאגר!");
 
   resetUploadForm("upload", false);
+  updateUploadFields("upload");
   showMaterials(uploadedNow, "uploaded-list", "uploaded-count");
 });

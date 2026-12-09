@@ -24,8 +24,14 @@
   </header>
 
   <main>
-    <h1 class="page-title">סיכומים</h1>
-    <p class="page-intro">סיכומי לימוד של סטודנטים מהמסלול. חפשו, צפו, הורידו, או שתפו סיכום משלכם.</p>
+    <h1 class="page-title">סיכומים ודפי נוסחאות</h1>
+    <p class="page-intro">סיכומי לימוד ודפי נוסחאות של סטודנטים מהמסלול. חפשו, צפו, הורידו, או שתפו משלכם.</p>
+
+    <!-- Tabs: the same search works on summaries or on formula sheets -->
+    <div class="tabs">
+      <button type="button" id="tab-summary" class="tab active">סיכומים</button>
+      <button type="button" id="tab-formula" class="tab">דפי נוסחאות</button>
+    </div>
 
     <section class="card">
       <div class="form-row">
@@ -40,8 +46,8 @@
           </select>
         </div>
         <div class="field">
-          <label for="summary-semester">סמסטר</label>
-          <select id="summary-semester">
+          <label for="summary-period" id="summary-period-label">סמסטר</label>
+          <select id="summary-period">
             <option value="">כל הסמסטרים</option>
           </select>
         </div>
@@ -55,9 +61,9 @@
       <div id="summary-results" class="results"></div>
     </section>
 
-    <!-- Upload form: the type is fixed to "summary" on this page -->
+    <!-- Upload form: a summary or a formula sheet -->
     <section class="card" style="margin-top: 24px;">
-      <h2>העלאת סיכום</h2>
+      <h2>העלאת סיכום או דף נוסחאות</h2>
       <form id="summary-upload-form">
         <div class="form-row">
           <div class="field">
@@ -78,14 +84,14 @@
         </div>
         <div class="form-row">
           <div class="field">
-            <label for="sum-semester">סמסטר</label>
-            <select id="sum-semester">
+            <label for="sum-period" id="sum-period-label">סמסטר</label>
+            <select id="sum-period">
               <option value="">בחירת סמסטר</option>
             </select>
-            <span class="error" id="sum-semester-error"></span>
+            <span class="error" id="sum-period-error"></span>
           </div>
           <div class="field">
-            <label for="sum-description">תיאור</label>
+            <label for="sum-description" id="sum-description-label">תיאור</label>
             <input type="text" id="sum-description" placeholder="למשל סיכום הרצאות">
             <span class="error" id="sum-description-error"></span>
           </div>
@@ -95,10 +101,17 @@
             <span class="error" id="sum-file-error"></span>
           </div>
         </div>
-        <!-- hidden field: on this page the material type is always "summary" -->
-        <input type="hidden" id="sum-type" value="summary">
-        <span class="error" id="sum-type-error"></span>
-        <button type="button" id="sum-upload-btn" class="btn green">העלאת סיכום</button>
+        <div class="form-row">
+          <div class="field">
+            <label for="sum-type">סוג החומר</label>
+            <select id="sum-type">
+              <option value="summary">סיכום</option>
+              <option value="formula">דף נוסחאות</option>
+            </select>
+            <span class="error" id="sum-type-error"></span>
+          </div>
+        </div>
+        <button type="button" id="sum-upload-btn" class="btn green">העלאה למאגר</button>
         <div id="sum-message" class="message"></div>
       </form>
     </section>
