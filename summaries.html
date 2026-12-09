@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>סיכומים | ExamPilot</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+  <!-- Shared header and navigation -->
+  <header class="site-header">
+    <a href="index.html" class="logo">Exam<span>Pilot</span></a>
+    <nav class="nav-links">
+      <a href="index.html">לוח מבחנים</a>
+      <a href="past-exams.html">מבחני עבר</a>
+      <a href="summaries.html" class="active">סיכומים</a>
+      <a href="calculator.html">מחשבון ציונים</a>
+      <a href="upload.html">העלאת חומרים</a>
+    </nav>
+  </header>
+
+  <main>
+    <h1 class="page-title">סיכומים</h1>
+    <p class="page-intro">סיכומי לימוד של סטודנטים מהמסלול. חפשו, צפו, הורידו, או שתפו סיכום משלכם.</p>
+
+    <section class="card">
+      <div class="form-row">
+        <div class="field">
+          <label for="summary-course">מספר או שם קורס</label>
+          <input type="text" id="summary-course" placeholder="למשל מבוא לתכנות">
+        </div>
+        <div class="field">
+          <label for="summary-lecturer">מרצה</label>
+          <select id="summary-lecturer">
+            <option value="">כל המרצים</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="summary-semester">סמסטר</label>
+          <select id="summary-semester">
+            <option value="">כל הסמסטרים</option>
+          </select>
+        </div>
+        <button type="button" id="summary-search-btn" class="btn">סינון</button>
+        <button type="button" id="summary-clear-btn" class="btn secondary">ניקוי</button>
+      </div>
+    </section>
+
+    <section>
+      <div id="summary-count" class="results-count"></div>
+      <div id="summary-results" class="results"></div>
+    </section>
+
+    <!-- Upload form: the type is fixed to "summary" on this page -->
+    <section class="card" style="margin-top: 24px;">
+      <h2>העלאת סיכום</h2>
+      <form id="summary-upload-form">
+        <div class="form-row">
+          <div class="field">
+            <label for="sum-course-name">שם הקורס</label>
+            <input type="text" id="sum-course-name">
+            <span class="error" id="sum-course-name-error"></span>
+          </div>
+          <div class="field">
+            <label for="sum-course-number">מספר קורס</label>
+            <input type="text" id="sum-course-number" placeholder="202-1-1021">
+            <span class="error" id="sum-course-number-error"></span>
+          </div>
+          <div class="field">
+            <label for="sum-lecturer">שם המרצה</label>
+            <input type="text" id="sum-lecturer">
+            <span class="error" id="sum-lecturer-error"></span>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="field">
+            <label for="sum-semester">סמסטר</label>
+            <select id="sum-semester">
+              <option value="">בחירת סמסטר</option>
+            </select>
+            <span class="error" id="sum-semester-error"></span>
+          </div>
+          <div class="field">
+            <label for="sum-description">תיאור</label>
+            <input type="text" id="sum-description" placeholder="למשל סיכום הרצאות">
+            <span class="error" id="sum-description-error"></span>
+          </div>
+          <div class="field">
+            <label for="sum-file">קובץ (PDF או Word)</label>
+            <input type="file" id="sum-file" accept=".pdf,.doc,.docx">
+            <span class="error" id="sum-file-error"></span>
+          </div>
+        </div>
+        <!-- hidden field: on this page the material type is always "summary" -->
+        <input type="hidden" id="sum-type" value="summary">
+        <span class="error" id="sum-type-error"></span>
+        <button type="button" id="sum-upload-btn" class="btn green">העלאת סיכום</button>
+        <div id="sum-message" class="message"></div>
+      </form>
+    </section>
+  </main>
+
+  <!-- Shared footer -->
+  <footer class="site-footer">
+    <p>ExamPilot · מתארגנים נכון לתקופת המבחנים · קורס טיס, אוניברסיטת בן-גוריון</p>
+  </footer>
+
+  <!-- Scripts: data first, then the page code -->
+  <script src="js/data.js"></script>
+  <script src="js/materials.js"></script>
+  <script src="js/summaries.js"></script>
+</body>
+
+</html>

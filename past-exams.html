@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>מבחני עבר | ExamPilot</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+  <!-- Shared header and navigation -->
+  <header class="site-header">
+    <a href="index.html" class="logo">Exam<span>Pilot</span></a>
+    <nav class="nav-links">
+      <a href="index.html">לוח מבחנים</a>
+      <a href="past-exams.html" class="active">מבחני עבר</a>
+      <a href="summaries.html">סיכומים</a>
+      <a href="calculator.html">מחשבון ציונים</a>
+      <a href="upload.html">העלאת חומרים</a>
+    </nav>
+  </header>
+
+  <main>
+    <h1 class="page-title">מבחני עבר</h1>
+    <p class="page-intro">חפשו מבחני עבר לפי מספר או שם קורס, שם מרצה וסמסטר.</p>
+
+    <section class="card">
+      <div class="form-row">
+        <div class="field">
+          <label for="exam-course">מספר או שם קורס</label>
+          <input type="text" id="exam-course" placeholder="למשל 202-1-1021">
+        </div>
+        <div class="field">
+          <label for="exam-lecturer">מרצה</label>
+          <select id="exam-lecturer">
+            <option value="">כל המרצים</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="exam-semester">סמסטר</label>
+          <select id="exam-semester">
+            <option value="">כל הסמסטרים</option>
+          </select>
+        </div>
+        <button type="button" id="exam-search-btn" class="btn">סינון</button>
+        <button type="button" id="exam-clear-btn" class="btn secondary">ניקוי</button>
+      </div>
+    </section>
+
+    <section>
+      <div id="exam-count" class="results-count"></div>
+      <div id="exam-results" class="results"></div>
+    </section>
+
+    <section class="card" style="margin-top: 24px;">
+      <h2>יש לכם מבחן שלא מופיע כאן?</h2>
+      <p>עזרו לסטודנטים אחרים והעלו אותו למאגר המשותף.</p>
+      <a href="upload.html" class="btn green">העלאת חומר</a>
+    </section>
+  </main>
+
+  <!-- Shared footer -->
+  <footer class="site-footer">
+    <p>ExamPilot · מתארגנים נכון לתקופת המבחנים · קורס טיס, אוניברסיטת בן-גוריון</p>
+  </footer>
+
+  <!-- Scripts: data first, then the page code -->
+  <script src="js/data.js"></script>
+  <script src="js/materials.js"></script>
+  <script src="js/past-exams.js"></script>
+</body>
+
+</html>
