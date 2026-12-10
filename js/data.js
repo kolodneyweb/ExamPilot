@@ -91,6 +91,31 @@ function examIsForDegree(exam, degree) {
   return exam.audience === "management" && managementDegrees.includes(degree);
 }
 
+// Jewish and Israeli holidays shown in the exam calendar (dates as kept in Israel).
+// For a holiday of several days, start is the first day and end is the last day.
+// Dates checked against the Hebcal holiday calendar.
+var holidays = [
+  { name: "ט\"ו בשבט", start: "2027-01-23", end: "2027-01-23" },
+  { name: "תענית אסתר", start: "2027-03-22", end: "2027-03-22" },
+  { name: "פורים", start: "2027-03-23", end: "2027-03-23" },
+  { name: "שושן פורים", start: "2027-03-24", end: "2027-03-24" },
+  { name: "פסח", start: "2027-04-22", end: "2027-04-28" },
+  { name: "יום השואה", start: "2027-05-04", end: "2027-05-04" },
+  { name: "יום הזיכרון", start: "2027-05-11", end: "2027-05-11" },
+  { name: "יום העצמאות", start: "2027-05-12", end: "2027-05-12" },
+  { name: "ל\"ג בעומר", start: "2027-05-25", end: "2027-05-25" },
+  { name: "יום ירושלים", start: "2027-06-04", end: "2027-06-04" },
+  { name: "שבועות", start: "2027-06-11", end: "2027-06-11" },
+  { name: "צום י\"ז בתמוז", start: "2027-07-22", end: "2027-07-22" },
+  { name: "תשעה באב", start: "2027-08-12", end: "2027-08-12" },
+  { name: "ראש השנה", start: "2027-10-02", end: "2027-10-03" },
+  { name: "יום כיפור", start: "2027-10-11", end: "2027-10-11" },
+  { name: "סוכות", start: "2027-10-16", end: "2027-10-22" },
+  { name: "שמחת תורה", start: "2027-10-23", end: "2027-10-23" },
+  { name: "חנוכה", start: "2027-12-25", end: "2028-01-01" },
+  { name: "ט\"ו בשבט", start: "2028-02-12", end: "2028-02-12" }
+];
+
 // Constructor function for one study material
 // (a past exam, a summary or a formula sheet)
 function Material(type, courseName, courseNumber, lecturer, period, description) {

@@ -125,6 +125,18 @@ function timeLeft(exam) {
 
 /* ---------- Calendar ---------- */
 
+// Returns the HTML of the holidays on one day ("" when there are none).
+// Dates are "YYYY-MM-DD" text, so comparing them with <= works like comparing dates.
+function holidaysOn(dateText) {
+  var html = "";
+  for (var holiday of holidays) {
+    if (holiday.start <= dateText && dateText <= holiday.end) {
+      html += "<div class=\"holiday-name\">" + holiday.name + "</div>";
+    }
+  }
+  return html;
+}
+
 function showCalendar() {
   var calendar = document.getElementById("calendar");
   var title = document.getElementById("month-title");
@@ -169,11 +181,16 @@ function showCalendar() {
           "<span class=\"chip-time\">" + exam.time + "</span> " + exam.courseName + "</div>";
       }
     }
+    var holidayHtml = holidaysOn(dateText);
     var cellClass = "day";
-    if (chips !== "") {
-      cellClass = "day has-exam";
+    if (holidayHtml !== "") {
+      cellClass += " holiday";
     }
-    html += "<div class=\"" + cellClass + "\"><span class=\"day-number\">" + day + "</span>" + chips + "</div>";
+    if (chips !== "") {
+      cellClass += " has-exam";
+    }
+    html += "<div class=\"" + cellClass + "\"><span class=\"day-number\">" + day + "</span>" +
+      holidayHtml + chips + "</div>";
   }
 
   calendar.innerHTML = html;
@@ -244,11 +261,17 @@ function showSchedule() {
     }
   }
 
-  // The calendar can move between the months of the first and the last exam,
-  // and opens on the month of the next exam that did not happen yet
+  // The calendar can move between the first and the last month that has an
+  // exam or a holiday, and opens on the month of the next exam
   if (shownExams.length > 0) {
     firstMonth = monthOf(shownExams[0].date);
     lastMonth = monthOf(shownExams[shownExams.length - 1].date);
+    if (monthOf(holidays[0].start) < firstMonth) {
+      firstMonth = monthOf(holidays[0].start);
+    }
+    if (monthOf(holidays[holidays.length - 1].end) > lastMonth) {
+      lastMonth = monthOf(holidays[holidays.length - 1].end);
+    }
     shownMonth = firstMonth;
     for (var item of shownExams) {
       if (timeLeft(item).days >= 0) {

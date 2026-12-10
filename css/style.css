@@ -358,6 +358,27 @@ tbody tr:hover {
   background-color: #f5f9ff;
 }
 
+/* a day with a Jewish holiday */
+.day.holiday {
+  background-color: #fff7e0;
+  border-color: #e0b84a;
+}
+
+.holiday-name {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #8a5a00;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.chip.holiday-chip {
+  background-color: #fff7e0;
+  color: #8a5a00;
+  border: 1px solid #e0b84a;
+}
+
 .day-number {
   display: block;
   font-size: 0.85rem;
@@ -700,6 +721,10 @@ td .chip,
 
   .day .chip-time {
     display: none;
+  }
+
+  .holiday-name {
+    font-size: 0.6rem;
   }
 
   .calendar-top .btn {
