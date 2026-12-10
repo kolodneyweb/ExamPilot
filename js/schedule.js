@@ -189,12 +189,44 @@ function showCalendar() {
     if (chips !== "") {
       cellClass += " has-exam";
     }
+    if (holidayHtml !== "" || chips !== "") {
+      // a day with an event grows when the mouse is over it (or on a tap on phones)
+      cellClass += " event";
+      // days at the sides of the week grow towards the middle of the calendar
+      var column = (firstDay + day - 1) % 7;
+      if (column === 0) {
+        cellClass += " first-col";
+      } else if (column === 6) {
+        cellClass += " last-col";
+      }
+    }
     html += "<div class=\"" + cellClass + "\"><span class=\"day-number\">" + day + "</span>" +
       holidayHtml + chips + "</div>";
   }
 
   calendar.innerHTML = html;
+
+  // Phones have no mouse: a tap opens a day with an event, and a second tap
+  // (or a tap on another day) closes it. Only one day is open at a time.
+  openDay = null;
+  var eventDays = document.querySelectorAll("#calendar .day.event");
+  for (var i2 = 0; i2 < eventDays.length; i2++) {
+    eventDays[i2].addEventListener("click", function () {
+      if (openDay !== null) {
+        openDay.classList.remove("open");
+      }
+      if (openDay === this) {
+        openDay = null;
+      } else {
+        this.classList.add("open");
+        openDay = this;
+      }
+    });
+  }
 }
+
+// The calendar day that is open after a tap (null when none is open)
+var openDay = null;
 
 /* ---------- List under the calendar ---------- */
 
