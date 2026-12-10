@@ -430,8 +430,8 @@ tbody tr:hover {
   }
 }
 
-/* on a computer (wide screen) the mouse opens the day */
-@media (min-width: 801px) {
+/* on a computer (anything wider than a phone) the mouse opens the day */
+@media (min-width: 501px) {
   .day.event:hover {
     transform: scale(1.6);
     z-index: 10;
@@ -443,6 +443,19 @@ tbody tr:hover {
     white-space: normal;
     overflow: visible;
     text-overflow: clip;
+  }
+
+  /* the day is scaled up, so the text inside it gets smaller to stay neat */
+  .day.event:hover .chip,
+  .day.event.open .chip,
+  .day.event:hover .holiday-name,
+  .day.event.open .holiday-name {
+    font-size: 0.6rem;
+  }
+
+  .day.event:hover .day-number,
+  .day.event.open .day-number {
+    font-size: 0.65rem;
   }
 }
 
@@ -803,6 +816,10 @@ td .chip,
   /* the cell is scaled up, so smaller text inside it still reads well */
   .day.open .chip,
   .day.open .holiday-name {
+    font-size: 0.42rem;
+  }
+
+  .day.open .day-number {
     font-size: 0.5rem;
   }
 
