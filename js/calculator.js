@@ -103,33 +103,12 @@ function removeComponent(index) {
   renderRows();
 }
 
-/* ---------- Small helpers ---------- */
+/* ---------- Small helpers ----------
+   setFieldError, clearFieldError and showFormMessage are in common.js */
 
 // Rounds a number to 2 digits after the decimal point
 function roundTwo(number) {
   return Math.round(number * 100) / 100;
-}
-
-function setError(fieldId, message) {
-  document.getElementById(fieldId).classList.add("invalid");
-  document.getElementById(fieldId + "-error").innerHTML = message;
-}
-
-function clearError(fieldId) {
-  document.getElementById(fieldId).classList.remove("invalid");
-  document.getElementById(fieldId + "-error").innerHTML = "";
-}
-
-function showMessage(isSuccess, text) {
-  var box = document.getElementById("calc-message");
-  box.classList.remove("success");
-  box.classList.remove("fail");
-  if (isSuccess) {
-    box.classList.add("success");
-  } else {
-    box.classList.add("fail");
-  }
-  box.innerHTML = text;
 }
 
 function hideMessage() {
@@ -146,8 +125,8 @@ function hideMessage() {
 function readPair(gradeId, weightId, required, label) {
   var gradeText = document.getElementById(gradeId).value;
   var weightText = document.getElementById(weightId).value;
-  clearError(gradeId);
-  clearError(weightId);
+  clearFieldError(gradeId);
+  clearFieldError(weightId);
 
   // Both empty: the component does not exist in this course
   if (gradeText === "" && weightText === "" && !required) {
@@ -159,18 +138,18 @@ function readPair(gradeId, weightId, required, label) {
   var weight = Number(weightText);
 
   if (gradeText === "") {
-    setError(gradeId, "יש להזין את הציון של " + label);
+    setFieldError(gradeId, "יש להזין את הציון של " + label);
     valid = false;
   } else if (grade < 0 || grade > 100) {
-    setError(gradeId, "יש להזין ציון בטווח 0–100");
+    setFieldError(gradeId, "יש להזין ציון בטווח 0–100");
     valid = false;
   }
 
   if (weightText === "") {
-    setError(weightId, "יש להזין את המשקל של " + label);
+    setFieldError(weightId, "יש להזין את המשקל של " + label);
     valid = false;
   } else if (weight < 0 || weight > 100) {
-    setError(weightId, "יש להזין משקל בין 0 ל־100");
+    setFieldError(weightId, "יש להזין משקל בין 0 ל־100");
     valid = false;
   }
 
@@ -222,7 +201,7 @@ function calculate() {
   // 1. Assignment rows
   for (var i = 0; i < components.length; i++) {
     var nameId = "comp-name-" + i;
-    clearError(nameId);
+    clearFieldError(nameId);
     var label = components[i].name;
     if (label === "") {
       label = "הרכיב";
@@ -232,7 +211,7 @@ function calculate() {
       valid = false;
     } else if (pair !== "skip") {
       if (components[i].name === "") {
-        setError(nameId, "יש להזין שם רכיב");
+        setFieldError(nameId, "יש להזין שם רכיב");
         valid = false;
       }
       included.push({ name: components[i].name, grade: pair.grade, weight: pair.weight });
@@ -257,15 +236,15 @@ function calculate() {
   // 3. Bonus: must be a number (0 when there is no bonus).
   // A number input returns "" when the text is not a number.
   var bonusText = document.getElementById("bonus").value;
-  clearError("bonus");
+  clearFieldError("bonus");
   if (bonusText === "") {
-    setError("bonus", "יש להזין בונוס מספרי; אם אין בונוס, יש להזין 0");
+    setFieldError("bonus", "יש להזין בונוס מספרי; אם אין בונוס, יש להזין 0");
     valid = false;
   }
   var bonus = Number(bonusText);
 
   if (!valid) {
-    showMessage(false, "לא ניתן לחשב ציון. יש לתקן את השדות המסומנים באדום.");
+    showFormMessage("calc-message", false, "לא ניתן לחשב ציון. יש לתקן את השדות המסומנים באדום.");
     return;
   }
 
@@ -276,7 +255,7 @@ function calculate() {
   }
   weightsSum = roundTwo(weightsSum);
   if (weightsSum !== 100) {
-    showMessage(false, "סכום המשקלים הוא " + weightsSum + "% ולא 100%. יש לתקן את המשקלים.");
+    showFormMessage("calc-message", false, "סכום המשקלים הוא " + weightsSum + "% ולא 100%. יש לתקן את המשקלים.");
     return;
   }
 
@@ -306,7 +285,7 @@ function calculate() {
   document.getElementById("result-course").innerHTML = title;
   document.getElementById("final-grade").innerHTML = finalGrade;
 
-  showMessage(true, "החישוב בוצע בהצלחה. אפשר לשנות נתונים ולחשב שוב.");
+  showFormMessage("calc-message", true, "החישוב בוצע בהצלחה. אפשר לשנות נתונים ולחשב שוב.");
   resultBox.classList.add("show");
 }
 
@@ -318,7 +297,7 @@ function resetCalculator() {
   var fixedIds = ["quiz-grade", "quiz-weight", "exam-grade", "exam-weight", "bonus"];
   for (var id of fixedIds) {
     document.getElementById(id).value = "";
-    clearError(id);
+    clearFieldError(id);
   }
   document.getElementById("bonus").value = "0";
   document.getElementById("course-name").value = "";
