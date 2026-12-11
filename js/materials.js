@@ -1,7 +1,7 @@
 /*
   ExamPilot - shared code for study materials.
   Used by: past-exams.html, summaries.html, upload.html
-  Needs data.js to be loaded first (the materials array).
+  Needs data.js (the materials array) and common.js to be loaded first.
 */
 
 /* ---------- Filling select boxes ---------- */
@@ -177,18 +177,6 @@ function setupSearch(prefix, getType) {
 
 var allowedExtensions = [".pdf", ".doc", ".docx", ".PDF", ".DOC", ".DOCX"];
 
-// Shows an error next to a field and marks the field in red
-function setFieldError(fieldId, message) {
-  document.getElementById(fieldId).classList.add("invalid");
-  document.getElementById(fieldId + "-error").innerHTML = message;
-}
-
-// Removes the error from a field
-function clearFieldError(fieldId) {
-  document.getElementById(fieldId).classList.remove("invalid");
-  document.getElementById(fieldId + "-error").innerHTML = "";
-}
-
 // A course number may contain only digits and "-", for example 202-1-1021
 function isValidCourseNumber(text) {
   if (text.length < 3) {
@@ -321,19 +309,6 @@ function readUploadForm(prefix) {
     values["lecturer"], values["period"], values["description"]);
   item.isNew = true; // so the new card is highlighted
   return item;
-}
-
-// Shows a success or error message under the form
-function showFormMessage(messageId, isSuccess, text) {
-  var box = document.getElementById(messageId);
-  box.classList.remove("success");
-  box.classList.remove("fail");
-  if (isSuccess) {
-    box.classList.add("success");
-  } else {
-    box.classList.add("fail");
-  }
-  box.innerHTML = text;
 }
 
 // Empties all the fields of the upload form after a successful upload
