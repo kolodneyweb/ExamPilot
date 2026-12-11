@@ -177,6 +177,13 @@ select.invalid {
   background-color: var(--red-light);
 }
 
+/* a note next to the label of a field that is not required */
+.optional {
+  font-weight: 400;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
 /* error text that appears next to the field */
 .error {
   color: var(--red);

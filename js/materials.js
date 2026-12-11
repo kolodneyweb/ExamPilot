@@ -65,13 +65,19 @@ function materialCardHtml(item) {
     cardClass = "result-card new-item";
   }
 
+  // The course number is optional when uploading, so show it only if it exists
+  var courseNumberLine = "";
+  if (item.courseNumber !== "") {
+    courseNumberLine = "<p>מספר קורס: " + item.courseNumber + "</p>";
+  }
+
   // Exams show "מועד א' · 2026", the rest show "semester · description"
   var periodLine = item.period + " · " + item.description;
 
   return "<article class=\"" + cardClass + "\">" +
     "<span class=\"" + tagClass + "\">" + materialTypes[item.type] + "</span>" +
     "<h3>" + item.courseName + "</h3>" +
-    "<p>מספר קורס: " + item.courseNumber + "</p>" +
+    courseNumberLine +
     "<p>מרצה: " + item.lecturer + "</p>" +
     "<p>" + periodLine + "</p>" +
     "<div class=\"actions\">" +
@@ -267,10 +273,8 @@ function readUploadForm(prefix) {
     valid = false;
   }
 
-  if (values["course-number"] === "") {
-    setFieldError(prefix + "-course-number", "יש להזין מספר קורס");
-    valid = false;
-  } else if (!isValidCourseNumber(values["course-number"])) {
+  // The course number is optional, but if it was typed it must be valid
+  if (values["course-number"] !== "" && !isValidCourseNumber(values["course-number"])) {
     setFieldError(prefix + "-course-number", "מספר קורס יכול להכיל ספרות ומקפים בלבד, למשל 202-1-1021");
     valid = false;
   }
