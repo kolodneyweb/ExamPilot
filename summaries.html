@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>סיכומים | ExamPilot</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+  <!-- Shared header and navigation -->
+  <header class="site-header">
+    <a href="index.html" class="logo">Exam<span>Pilot</span></a>
+    <nav class="nav-links">
+      <a href="index.html">דף הבית</a>
+      <a href="schedule.html">לוח מבחנים</a>
+      <a href="past-exams.html">מבחני עבר</a>
+      <a href="summaries.html" class="active">סיכומים</a>
+      <a href="calculator.html">מחשבון ציונים</a>
+      <a href="upload.html">העלאת חומרים</a>
+    </nav>
+  </header>
+
+  <main>
+    <h1 class="page-title">סיכומים ודפי נוסחאות</h1>
+    <p class="page-intro">סיכומי לימוד ודפי נוסחאות של סטודנטים מהמסלול. חפשו, צפו, הורידו, או שתפו משלכם.</p>
+
+    <!-- Tabs: the same search works on summaries or on formula sheets -->
+    <div class="tabs">
+      <button type="button" id="tab-summary" class="tab active">סיכומים</button>
+      <button type="button" id="tab-formula" class="tab">דפי נוסחאות</button>
+    </div>
+
+    <section class="card">
+      <div class="form-row">
+        <div class="field">
+          <label for="summary-course">מספר או שם קורס</label>
+          <input type="text" id="summary-course" placeholder="למשל מבוא לתכנות">
+        </div>
+        <div class="field">
+          <label for="summary-lecturer">מרצה</label>
+          <select id="summary-lecturer">
+            <option value="">כל המרצים</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="summary-period" id="summary-period-label">סמסטר</label>
+          <select id="summary-period">
+            <option value="">כל הסמסטרים</option>
+          </select>
+        </div>
+        <button type="button" id="summary-search-btn" class="btn">סינון</button>
+        <button type="button" id="summary-clear-btn" class="btn secondary">ניקוי</button>
+      </div>
+    </section>
+
+    <section>
+      <div id="summary-count" class="results-count"></div>
+      <div id="summary-results" class="results"></div>
+    </section>
+
+    <!-- Upload form: a summary or a formula sheet -->
+    <section class="card" style="margin-top: 24px;">
+      <h2>העלאת סיכום או דף נוסחאות</h2>
+      <form id="summary-upload-form">
+        <div class="form-row">
+          <div class="field">
+            <label for="sum-course-name">שם הקורס</label>
+            <input type="text" id="sum-course-name">
+            <span class="error" id="sum-course-name-error"></span>
+          </div>
+          <div class="field">
+            <label for="sum-course-number">מספר קורס <span class="optional">(לא חובה)</span></label>
+            <input type="text" id="sum-course-number" placeholder="202-1-1021">
+            <span class="error" id="sum-course-number-error"></span>
+          </div>
+          <div class="field">
+            <label for="sum-lecturer">שם המרצה</label>
+            <input type="text" id="sum-lecturer">
+            <span class="error" id="sum-lecturer-error"></span>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="field">
+            <label for="sum-period" id="sum-period-label">סמסטר</label>
+            <select id="sum-period">
+              <option value="">בחירת סמסטר</option>
+            </select>
+            <span class="error" id="sum-period-error"></span>
+          </div>
+          <div class="field">
+            <label for="sum-description" id="sum-description-label">תיאור</label>
+            <input type="text" id="sum-description" placeholder="למשל סיכום הרצאות">
+            <span class="error" id="sum-description-error"></span>
+          </div>
+          <div class="field">
+            <label for="sum-file">קובץ (PDF או Word)</label>
+            <input type="file" id="sum-file" accept=".pdf,.doc,.docx">
+            <span class="error" id="sum-file-error"></span>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="field">
+            <label for="sum-type">סוג החומר</label>
+            <select id="sum-type">
+              <option value="summary">סיכום</option>
+              <option value="formula">דף נוסחאות</option>
+            </select>
+            <span class="error" id="sum-type-error"></span>
+          </div>
+        </div>
+        <button type="button" id="sum-upload-btn" class="btn green">העלאה למאגר</button>
+        <div id="sum-message" class="message"></div>
+      </form>
+    </section>
+  </main>
+
+  <!-- Shared footer -->
+  <footer class="site-footer">
+    <p>ExamPilot · מתארגנים נכון לתקופת המבחנים · קורס טיס, אוניברסיטת בן-גוריון</p>
+  </footer>
+
+  <!-- Scripts: data first, then the page code -->
+  <script src="js/data.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/materials.js"></script>
+  <script src="js/summaries.js"></script>
+</body>
+
+</html>

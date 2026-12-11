@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>מחשבון ציונים | ExamPilot</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+  <!-- Shared header and navigation -->
+  <header class="site-header">
+    <a href="index.html" class="logo">Exam<span>Pilot</span></a>
+    <nav class="nav-links">
+      <a href="index.html">דף הבית</a>
+      <a href="schedule.html">לוח מבחנים</a>
+      <a href="past-exams.html">מבחני עבר</a>
+      <a href="summaries.html">סיכומים</a>
+      <a href="calculator.html" class="active">מחשבון ציונים</a>
+      <a href="upload.html">העלאת חומרים</a>
+    </nav>
+  </header>
+
+  <main>
+    <h1 class="page-title">מחשבון ציונים</h1>
+    <p class="page-intro">הוסיפו את רכיבי ההערכה של הקורס, הזינו ציון ומשקל לכל רכיב וקבלו ציון סופי משוקלל. רכיב שלא קיים בקורס אפשר להשאיר ריק או להסיר.</p>
+
+    <form id="calc-form">
+      <section class="card">
+        <div class="form-row">
+          <div class="field">
+            <label for="course-name">שם הקורס (רשות)</label>
+            <input type="text" id="course-name" placeholder="למשל מבוא לתכנות">
+          </div>
+          <button type="button" id="add-component-btn" class="btn secondary">הוסף רכיב +</button>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>עבודות ותרגילים</h2>
+        <div class="component-header">
+          <span>רכיב הערכה</span>
+          <span>ציון</span>
+          <span>משקל (%)</span>
+          <span></span>
+        </div>
+        <!-- The rows are created by calculator.js -->
+        <div id="components"></div>
+        <p id="no-components" class="note"></p>
+      </section>
+
+      <section class="card">
+        <h2>בוחן, מבחן ובונוס</h2>
+        <div class="fixed-components">
+          <fieldset>
+            <legend>בוחן (אם יש)</legend>
+            <div class="field">
+              <label for="quiz-grade">ציון</label>
+              <input type="number" id="quiz-grade" min="0" max="100">
+              <span class="error" id="quiz-grade-error"></span>
+            </div>
+            <div class="field">
+              <label for="quiz-weight">משקל (%)</label>
+              <input type="number" id="quiz-weight" min="0" max="100">
+              <span class="error" id="quiz-weight-error"></span>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>מבחן</legend>
+            <div class="field">
+              <label for="exam-grade">ציון</label>
+              <input type="number" id="exam-grade" min="0" max="100">
+              <span class="error" id="exam-grade-error"></span>
+            </div>
+            <div class="field">
+              <label for="exam-weight">משקל (%)</label>
+              <input type="number" id="exam-weight" min="0" max="100">
+              <span class="error" id="exam-weight-error"></span>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>בונוס</legend>
+            <div class="field">
+              <label for="bonus">נקודות בונוס</label>
+              <input type="number" id="bonus" value="0">
+              <span class="error" id="bonus-error"></span>
+            </div>
+            <p class="note">הבונוס מתווסף לציון המשוקלל. אם אין בונוס, השאירו 0.</p>
+          </fieldset>
+        </div>
+
+        <div class="calc-actions">
+          <span id="weights-sum" class="weights-sum">סכום משקלים: 0%</span>
+          <div>
+            <button type="button" id="reset-btn" class="btn secondary">איפוס</button>
+            <button type="button" id="calc-btn" class="btn green">חשב ציון סופי</button>
+          </div>
+        </div>
+        <div id="calc-message" class="message"></div>
+      </section>
+    </form>
+
+    <!-- The result appears here after a successful calculation -->
+    <section id="result-box" class="result-box">
+      <div class="final-grade">
+        <div class="label" id="result-course">הציון הסופי</div>
+        <div class="number" id="final-grade">--</div>
+      </div>
+      <div class="table-wrap">
+        <table class="breakdown">
+          <thead>
+            <tr>
+              <th>רכיב</th>
+              <th>ציון</th>
+              <th>משקל</th>
+              <th>תרומה לציון</th>
+            </tr>
+          </thead>
+          <tbody id="breakdown-body"></tbody>
+          <tfoot id="breakdown-foot"></tfoot>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <!-- Shared footer -->
+  <footer class="site-footer">
+    <p>ExamPilot · מתארגנים נכון לתקופת המבחנים · קורס טיס, אוניברסיטת בן-גוריון</p>
+  </footer>
+
+  <!-- Script of the page -->
+  <script src="js/common.js"></script>
+  <script src="js/calculator.js"></script>
+</body>
+
+</html>

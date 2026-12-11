@@ -1,0 +1,954 @@
+/* ExamPilot - shared stylesheet for all pages */
+
+/* ===== Design values (section 5.2 of the spec) ===== */
+:root {
+  --navy: #1b2a4a;        /* dark blue: header and navigation */
+  --navy-light: #2c4170;
+  --blue: #2563eb;        /* blue: main actions */
+  --blue-light: #dbe7ff;
+  --green: #16a34a;       /* green: results and success */
+  --green-light: #dcfce7;
+  --red: #dc2626;         /* errors */
+  --red-light: #fee2e2;
+  --bg: #f4f7fb;          /* light background */
+  --card: #ffffff;
+  --text: #1f2937;
+  --muted: #6b7280;
+  --border: #d6dde8;
+  --radius: 10px;
+}
+
+/* always use the light look for form controls, also when the
+   computer is in dark mode, so the text in them stays black */
+:root {
+  color-scheme: light;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Heebo", Arial, sans-serif;
+  background-color: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+}
+
+/* ===== Header and navigation (shared on every page) ===== */
+.site-header {
+  background-color: var(--navy);
+  color: white;
+  padding: 12px 32px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+
+.logo {
+  color: white;
+  text-decoration: none;
+  font-size: 1.6rem;
+  font-weight: 700;
+}
+
+.logo span {
+  color: #7dd3fc;
+}
+
+.nav-links {
+  display: flex;
+  gap: 8px;
+}
+
+.nav-links a {
+  color: white;
+  text-decoration: none;
+  padding: 8px 14px;
+  border-radius: var(--radius);
+  transition: background-color 0.2s;
+}
+
+.nav-links a:hover {
+  background-color: var(--navy-light);
+}
+
+.nav-links a.active {
+  background-color: var(--blue);
+}
+
+/* ===== Main content ===== */
+main {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 24px 16px 48px;
+}
+
+.page-title {
+  color: var(--navy);
+  margin-bottom: 4px;
+}
+
+.page-intro {
+  color: var(--muted);
+  margin-top: 0;
+}
+
+.card {
+  background-color: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+  margin-bottom: 20px;
+}
+
+.card h2 {
+  color: var(--navy);
+  margin-top: 0;
+  font-size: 1.25rem;
+}
+
+.note {
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+/* ===== Forms ===== */
+.form-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  align-items: flex-end;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 160px;
+}
+
+.field label {
+  font-weight: 500;
+  margin-bottom: 4px;
+}
+
+input,
+select {
+  font-family: inherit;
+  font-size: 1rem;
+  padding: 8px 10px;
+  border: 1px solid #9aa6b8;
+  border-radius: 6px;
+  background-color: white;
+  color: black;
+}
+
+/* the options of a select box and the chosen value: clear black text,
+   with or without the mouse over them */
+select,
+select option {
+  color: black;
+  background-color: white;
+  font-weight: 500;
+}
+
+select option:checked {
+  background-color: var(--blue-light);
+  color: black;
+}
+
+input::placeholder {
+  color: #6b7280;
+}
+
+input:focus,
+select:focus {
+  outline: 2px solid var(--blue-light);
+  border-color: var(--blue);
+}
+
+/* a field that failed validation */
+input.invalid,
+select.invalid {
+  border-color: var(--red);
+  background-color: var(--red-light);
+}
+
+/* a note next to the label of a field that is not required */
+.optional {
+  font-weight: 400;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+/* error text that appears next to the field */
+.error {
+  color: var(--red);
+  font-size: 0.85rem;
+  min-height: 1.2em;
+}
+
+/* ===== Buttons ===== */
+.btn {
+  font-family: inherit;
+  font-size: 1rem;
+  padding: 9px 18px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  background-color: var(--blue);
+  color: white;
+  text-decoration: none;
+  display: inline-block;
+  transition: background-color 0.2s, transform 0.1s;
+}
+
+.btn:hover {
+  background-color: #1d4ed8;
+}
+
+.btn:active {
+  transform: scale(0.97);
+}
+
+.btn.secondary {
+  background-color: white;
+  color: var(--blue);
+  border: 1px solid var(--blue);
+}
+
+.btn.secondary:hover {
+  background-color: var(--blue-light);
+}
+
+.btn.green {
+  background-color: var(--green);
+}
+
+.btn.green:hover {
+  background-color: #15803d;
+}
+
+.btn.small {
+  padding: 5px 12px;
+  font-size: 0.9rem;
+}
+
+.btn.remove {
+  background-color: white;
+  color: var(--red);
+  border: 1px solid var(--red);
+}
+
+.btn.remove:hover {
+  background-color: var(--red-light);
+}
+
+/* ===== Tables ===== */
+.table-wrap {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: white;
+}
+
+th,
+td {
+  padding: 10px 12px;
+  text-align: right;
+  border-bottom: 1px solid var(--border);
+}
+
+th {
+  background-color: var(--navy);
+  color: white;
+  font-weight: 500;
+}
+
+tbody tr:hover {
+  background-color: var(--blue-light);
+}
+
+/* time-left badges in the exam table */
+.badge {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 12px;
+  font-size: 0.85rem;
+  background-color: var(--blue-light);
+  color: var(--navy);
+}
+
+.badge.soon {
+  background-color: #fef3c7;
+  color: #92400e;
+}
+
+.badge.today {
+  background-color: var(--green-light);
+  color: var(--green);
+  font-weight: 700;
+}
+
+.badge.past {
+  background-color: #e5e7eb;
+  color: var(--muted);
+}
+
+/* ===== Calendar (exam schedule) ===== */
+.calendar-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.calendar-top h2 {
+  margin: 0;
+  text-align: center;
+}
+
+.btn:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.calendar {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+}
+
+.calendar-empty {
+  grid-column: span 7;
+}
+
+.day-name {
+  text-align: center;
+  font-weight: 700;
+  color: white;
+  background-color: var(--navy);
+  border-radius: 6px;
+  padding: 4px 0;
+}
+
+.day {
+  min-height: 90px;
+  min-width: 0;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 4px;
+  background-color: white;
+}
+
+.day.empty {
+  background-color: transparent;
+  border-color: transparent;
+}
+
+.day.has-exam {
+  border-color: var(--blue);
+  background-color: #f5f9ff;
+}
+
+/* a day with a Jewish holiday */
+.day.holiday {
+  background-color: #fff7e0;
+  border-color: #e0b84a;
+}
+
+.holiday-name {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #8a5a00;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.chip.holiday-chip {
+  background-color: #fff7e0;
+  color: #8a5a00;
+  border: 1px solid #e0b84a;
+}
+
+/* ----- a day with an event grows: hover on a computer, tap on a phone ----- */
+.day {
+  position: relative;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.day.event {
+  cursor: pointer;
+}
+
+/* the open (enlarged) look of a day */
+.day.event.open {
+  transform: scale(1.6);
+  z-index: 10;
+  box-shadow: 0 10px 28px rgba(27, 42, 74, 0.35);
+  animation: popIn 0.3s;
+}
+
+/* days at the sides grow towards the middle (in RTL the first column is on the right) */
+.day.event.first-col {
+  transform-origin: right center;
+}
+
+.day.event.last-col {
+  transform-origin: left center;
+}
+
+/* when a day is open, show the full names and the times */
+.day.open .chip,
+.day.open .holiday-name {
+  white-space: normal;
+  overflow: visible;
+  text-overflow: clip;
+}
+
+.day.open .chip-time {
+  display: inline;
+}
+
+@keyframes popIn {
+  0% {
+    transform: scale(1);
+  }
+  70% {
+    transform: scale(1.7);
+  }
+  100% {
+    transform: scale(1.6);
+  }
+}
+
+/* on a computer (anything wider than a phone) the mouse opens the day */
+@media (min-width: 501px) {
+  .day.event:hover {
+    transform: scale(1.6);
+    z-index: 10;
+    box-shadow: 0 10px 28px rgba(27, 42, 74, 0.35);
+  }
+
+  .day.event:hover .chip,
+  .day.event:hover .holiday-name {
+    white-space: normal;
+    overflow: visible;
+    text-overflow: clip;
+  }
+
+  /* the day is scaled up, so the text inside it gets smaller to stay neat */
+  .day.event:hover .chip,
+  .day.event.open .chip,
+  .day.event:hover .holiday-name,
+  .day.event.open .holiday-name {
+    font-size: 0.6rem;
+  }
+
+  .day.event:hover .day-number,
+  .day.event.open .day-number {
+    font-size: 0.65rem;
+  }
+}
+
+.day-number {
+  display: block;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+/* an exam inside a calendar day (also used in the list and the legend) */
+.chip {
+  display: inline-block;
+  font-size: 0.8rem;
+  line-height: 1.3;
+  padding: 3px 6px;
+  border-radius: 4px;
+  margin-top: 3px;
+  color: white;
+  background-color: var(--blue);
+}
+
+.day .chip {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* badges, chips and numbers in tables stay on one line */
+td .badge,
+td .chip,
+.nowrap {
+  white-space: nowrap;
+}
+
+.chip.management {
+  background-color: #7c3aed;
+}
+
+.chip.all {
+  background-color: var(--green);
+}
+
+.chip-time {
+  font-weight: 700;
+}
+
+/* ===== Messages ===== */
+.message {
+  padding: 12px 16px;
+  border-radius: 6px;
+  margin-top: 16px;
+  display: none;
+}
+
+.message.success {
+  display: block;
+  background-color: var(--green-light);
+  color: var(--green);
+  border: 1px solid var(--green);
+}
+
+.message.fail {
+  display: block;
+  background-color: var(--red-light);
+  color: var(--red);
+  border: 1px solid var(--red);
+}
+
+.empty-state {
+  text-align: center;
+  color: var(--muted);
+  padding: 24px;
+}
+
+/* ===== Search results (past exams and summaries) ===== */
+.results-count {
+  color: var(--muted);
+  margin-bottom: 12px;
+}
+
+.results {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 16px;
+}
+
+.result-card {
+  background-color: white;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px;
+  transition: box-shadow 0.2s, transform 0.2s;
+}
+
+.result-card:hover {
+  box-shadow: 0 4px 14px rgba(27, 42, 74, 0.12);
+  transform: translateY(-2px);
+}
+
+.result-card h3 {
+  margin: 0 0 6px;
+  color: var(--navy);
+  font-size: 1.05rem;
+}
+
+.result-card p {
+  margin: 2px 0;
+  font-size: 0.92rem;
+  color: var(--muted);
+}
+
+.result-card .actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.tag {
+  display: inline-block;
+  font-size: 0.8rem;
+  padding: 1px 8px;
+  border-radius: 10px;
+  background-color: var(--blue-light);
+  color: var(--navy);
+}
+
+.tag.summary {
+  background-color: var(--green-light);
+  color: var(--green);
+}
+
+.tag.formula {
+  background-color: #f3e8ff;
+  color: #6b21a8;
+}
+
+/* ===== Tabs (summaries / formula sheets) ===== */
+.tabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.tab {
+  font-family: inherit;
+  font-size: 1.05rem;
+  padding: 10px 22px;
+  border: 1px solid var(--blue);
+  border-radius: var(--radius);
+  background-color: white;
+  color: var(--navy);
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.tab:hover {
+  background-color: var(--blue-light);
+}
+
+.tab.active {
+  background-color: var(--navy);
+  border-color: var(--navy);
+  color: white;
+}
+
+/* a card that was just added by the user */
+.result-card.new-item {
+  border-color: var(--green);
+  animation: fadeIn 0.6s;
+}
+
+/* ===== Grade calculator ===== */
+.component-header,
+.component-row {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr auto;
+  gap: 10px;
+  align-items: start;
+}
+
+.component-header {
+  font-weight: 500;
+  color: var(--navy);
+  margin-bottom: 6px;
+}
+
+.component-row {
+  margin-bottom: 6px;
+}
+
+.component-row input {
+  width: 100%;
+}
+
+/* on wide screens the header row names the columns, so the
+   small labels inside every row are only shown on phones */
+.component-row label {
+  display: none;
+}
+
+.fixed-components {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.fixed-components fieldset {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 12px;
+  margin: 0;
+}
+
+.fixed-components legend {
+  font-weight: 700;
+  color: var(--navy);
+  padding: 0 6px;
+}
+
+.fixed-components .field {
+  min-width: 0;
+  margin-bottom: 4px;
+}
+
+.weights-sum {
+  font-weight: 500;
+}
+
+.weights-sum.ok {
+  color: var(--green);
+}
+
+.weights-sum.bad {
+  color: var(--red);
+}
+
+.calc-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 16px;
+}
+
+.result-box {
+  display: none;
+  border: 2px solid var(--green);
+  background-color: white;
+  border-radius: var(--radius);
+  padding: 20px;
+  animation: fadeIn 0.5s;
+}
+
+.result-box.show {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 24px;
+  align-items: center;
+}
+
+.final-grade {
+  text-align: center;
+  background-color: var(--green-light);
+  border-radius: var(--radius);
+  padding: 16px;
+}
+
+.final-grade .label {
+  color: var(--navy);
+  font-weight: 500;
+}
+
+.final-grade .number {
+  font-size: 3rem;
+  font-weight: 700;
+  color: var(--green);
+  line-height: 1.2;
+}
+
+.breakdown td,
+.breakdown th {
+  padding: 6px 10px;
+}
+
+.breakdown tfoot td {
+  font-weight: 700;
+}
+
+/* ===== Home page ===== */
+.hero {
+  background-color: var(--navy);
+  color: white;
+  border-radius: var(--radius);
+  padding: 40px 32px;
+  margin-bottom: 32px;
+  text-align: center;
+  animation: fadeIn 0.6s;
+}
+
+.hero h1 {
+  font-size: 3rem;
+  margin: 0;
+  line-height: 1.1;
+}
+
+.hero h1 span {
+  color: #7dd3fc;
+}
+
+.hero-tagline {
+  font-size: 1.3rem;
+  font-weight: 500;
+  margin: 8px 0 16px;
+  color: #bfdbfe;
+}
+
+.hero-text {
+  max-width: 640px;
+  margin: 0 auto 24px;
+  font-size: 1.05rem;
+}
+
+.section-title {
+  color: var(--navy);
+}
+
+.home-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 16px;
+}
+
+.home-card {
+  display: block;
+  background-color: white;
+  border: 1px solid var(--border);
+  border-top: 4px solid var(--blue);
+  border-radius: var(--radius);
+  padding: 20px;
+  color: var(--text);
+  text-decoration: none;
+  transition: box-shadow 0.2s, transform 0.2s;
+}
+
+.home-card:hover {
+  box-shadow: 0 6px 18px rgba(27, 42, 74, 0.15);
+  transform: translateY(-3px);
+}
+
+.home-card h3 {
+  margin: 0 0 6px;
+  color: var(--navy);
+}
+
+.home-card p {
+  margin: 0;
+  color: var(--muted);
+}
+
+/* the grade calculator is the main feature, so its card is green */
+.home-card.main-feature {
+  border-top-color: var(--green);
+}
+
+/* ===== Footer ===== */
+.site-footer {
+  background-color: var(--navy);
+  color: #cbd5e1;
+  text-align: center;
+  padding: 16px;
+  font-size: 0.9rem;
+}
+
+/* ===== Animation ===== */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ===== Responsive: tablets and phones ===== */
+@media (max-width: 800px) {
+  .site-header {
+    flex-direction: column;
+    padding: 12px 16px;
+  }
+
+  .nav-links {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .fixed-components {
+    grid-template-columns: 1fr;
+  }
+
+  .result-box.show {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 500px) {
+  .hero {
+    padding: 28px 16px;
+  }
+
+  .hero h1 {
+    font-size: 2.2rem;
+  }
+
+  .day {
+    min-height: 60px;
+    padding: 2px;
+  }
+
+  .day .chip {
+    font-size: 0.65rem;
+    padding: 2px 3px;
+  }
+
+  .day .chip-time {
+    display: none;
+  }
+
+  .holiday-name {
+    font-size: 0.6rem;
+  }
+
+  /* a small phone cell needs to grow more to be readable */
+  .day.event.open {
+    transform: scale(2.2);
+    animation: none;
+  }
+
+  /* the cell is scaled up, so smaller text inside it still reads well */
+  .day.open .chip,
+  .day.open .holiday-name {
+    font-size: 0.42rem;
+  }
+
+  .day.open .day-number {
+    font-size: 0.5rem;
+  }
+
+  .calendar-top .btn {
+    font-size: 0.8rem;
+    padding: 5px 8px;
+  }
+
+  .nav-links a {
+    padding: 6px 10px;
+    font-size: 0.9rem;
+  }
+
+  .component-header {
+    display: none;
+  }
+
+  /* on a phone every component row becomes a small card */
+  .component-row {
+    grid-template-columns: 1fr 1fr;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 10px;
+  }
+
+  .component-row label {
+    display: block;
+  }
+
+  .component-row .name-cell {
+    grid-column: span 2;
+  }
+
+  .component-row .remove-cell {
+    grid-column: span 2;
+  }
+
+  .field {
+    min-width: 100%;
+  }
+}

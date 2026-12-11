@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>העלאת חומרים | ExamPilot</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+  <!-- Shared header and navigation -->
+  <header class="site-header">
+    <a href="index.html" class="logo">Exam<span>Pilot</span></a>
+    <nav class="nav-links">
+      <a href="index.html">דף הבית</a>
+      <a href="schedule.html">לוח מבחנים</a>
+      <a href="past-exams.html">מבחני עבר</a>
+      <a href="summaries.html">סיכומים</a>
+      <a href="calculator.html">מחשבון ציונים</a>
+      <a href="upload.html" class="active">העלאת חומרים</a>
+    </nav>
+  </header>
+
+  <main>
+    <h1 class="page-title">העלאת חומרי לימוד</h1>
+    <p class="page-intro">הוסיפו מבחן עבר, סיכום או דף נוסחאות למאגר המשותף. כל השדות הם שדות חובה, חוץ ממספר הקורס.</p>
+
+    <section class="card">
+      <form id="upload-form">
+        <div class="form-row">
+          <div class="field">
+            <label for="upload-type">סוג החומר</label>
+            <select id="upload-type">
+              <option value="">בחירת סוג</option>
+              <option value="exam">מבחן עבר</option>
+              <option value="summary">סיכום</option>
+              <option value="formula">דף נוסחאות</option>
+            </select>
+            <span class="error" id="upload-type-error"></span>
+          </div>
+          <div class="field">
+            <label for="upload-course-name">שם הקורס</label>
+            <input type="text" id="upload-course-name">
+            <span class="error" id="upload-course-name-error"></span>
+          </div>
+          <div class="field">
+            <label for="upload-course-number">מספר קורס <span class="optional">(לא חובה)</span></label>
+            <input type="text" id="upload-course-number" placeholder="202-1-1021">
+            <span class="error" id="upload-course-number-error"></span>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="field">
+            <label for="upload-lecturer">שם המרצה</label>
+            <input type="text" id="upload-lecturer">
+            <span class="error" id="upload-lecturer-error"></span>
+          </div>
+          <div class="field">
+            <label for="upload-period" id="upload-period-label">סמסטר / מועד</label>
+            <select id="upload-period">
+              <option value="">קודם בחרו סוג חומר</option>
+            </select>
+            <span class="error" id="upload-period-error"></span>
+          </div>
+          <div class="field">
+            <label for="upload-description" id="upload-description-label">תיאור</label>
+            <input type="text" id="upload-description" placeholder="למשל סיכום הרצאות">
+            <span class="error" id="upload-description-error"></span>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="field">
+            <label for="upload-file">קובץ (PDF או Word)</label>
+            <input type="file" id="upload-file" accept=".pdf,.doc,.docx">
+            <span class="error" id="upload-file-error"></span>
+          </div>
+        </div>
+        <button type="button" id="upload-btn" class="btn green">העלאה למאגר</button>
+        <div id="upload-message" class="message"></div>
+      </form>
+      <p class="note">בשלב זה (חלק ב', צד לקוח בלבד) הקובץ לא נשמר בשרת. החומר מתווסף לרשימה בעמוד הזה עד לרענון העמוד.</p>
+    </section>
+
+    <section class="card">
+      <h2>הועלו בביקור הזה</h2>
+      <div id="uploaded-count" class="results-count"></div>
+      <div id="uploaded-list" class="results"></div>
+    </section>
+  </main>
+
+  <!-- Shared footer -->
+  <footer class="site-footer">
+    <p>ExamPilot · מתארגנים נכון לתקופת המבחנים · קורס טיס, אוניברסיטת בן-גוריון</p>
+  </footer>
+
+  <!-- Scripts: data first, then the page code -->
+  <script src="js/data.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/materials.js"></script>
+  <script src="js/upload.js"></script>
+</body>
+
+</html>
