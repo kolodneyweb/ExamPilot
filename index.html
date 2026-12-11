@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>לוח מבחנים | ExamPilot</title>
+  <title>דף הבית | ExamPilot</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
@@ -15,7 +15,8 @@
   <header class="site-header">
     <a href="index.html" class="logo">Exam<span>Pilot</span></a>
     <nav class="nav-links">
-      <a href="index.html" class="active">לוח מבחנים</a>
+      <a href="index.html" class="active">דף הבית</a>
+      <a href="schedule.html">לוח מבחנים</a>
       <a href="past-exams.html">מבחני עבר</a>
       <a href="summaries.html">סיכומים</a>
       <a href="calculator.html">מחשבון ציונים</a>
@@ -24,69 +25,43 @@
   </header>
 
   <main>
-    <h1 class="page-title">לוח מבחנים</h1>
-    <p class="page-intro">בחרו תואר וסמסטר כדי לראות את מועדי המבחנים ואת הזמן שנותר לכל מבחן.</p>
-
-    <section class="card">
-      <div class="form-row">
-        <div class="field">
-          <label for="degree-select">תואר</label>
-          <select id="degree-select">
-            <option value="">בחירת תואר</option>
-          </select>
-        </div>
-        <div class="field">
-          <label for="semester-select">סמסטר</label>
-          <select id="semester-select">
-            <option value="">בחירת סמסטר</option>
-          </select>
-        </div>
-      </div>
+    <!-- Short introduction to the site -->
+    <section class="hero">
+      <h1>Exam<span>Pilot</span></h1>
+      <p class="hero-tagline">מתארגנים נכון לתקופת המבחנים</p>
+      <p class="hero-text">
+        ExamPilot מרכז במקום אחד את כל מה שסטודנטים במסלול קורס טיס באוניברסיטת בן-גוריון
+        צריכים לתקופת המבחנים: מועדי המבחנים, מבחני עבר, סיכומים ודפי נוסחאות, ומחשבון לציון הסופי.
+        האתר פתוח לכולם, ללא הרשמה.
+      </p>
+      <a href="schedule.html" class="btn green">ללוח המבחנים שלי</a>
     </section>
 
-    <!-- Calendar: one month at a time, the exams inside their day -->
-    <section class="card">
-      <div class="calendar-top">
-        <button type="button" id="prev-month" class="btn small secondary">&rarr; חודש קודם</button>
-        <h2 id="month-title">לוח שנה</h2>
-        <button type="button" id="next-month" class="btn small secondary">חודש הבא &larr;</button>
+    <!-- Navigation cards: what you can do on the site -->
+    <section>
+      <h2 class="section-title">מה אפשר לעשות באתר?</h2>
+      <div class="home-cards">
+        <a href="schedule.html" class="home-card">
+          <h3>לוח מבחנים</h3>
+          <p>בחרו תואר וסמסטר וראו את המבחנים בלוח שנה, כולל חגים וכמה זמן נשאר לכל מבחן.</p>
+        </a>
+        <a href="past-exams.html" class="home-card">
+          <h3>מבחני עבר</h3>
+          <p>חפשו מבחנים קודמים לפי קורס, מרצה ומועד, וצפו או הורידו אותם.</p>
+        </a>
+        <a href="summaries.html" class="home-card">
+          <h3>סיכומים ודפי נוסחאות</h3>
+          <p>סיכומים ודפי נוסחאות שסטודנטים מהמסלול שיתפו, עם חיפוש לפי קורס, מרצה וסמסטר.</p>
+        </a>
+        <a href="calculator.html" class="home-card main-feature">
+          <h3>מחשבון ציונים</h3>
+          <p>הזינו את ציוני העבודות, הבוחן והמבחן ומשקליהם, וקבלו את הציון הסופי המשוקלל.</p>
+        </a>
+        <a href="upload.html" class="home-card">
+          <h3>העלאת חומרים</h3>
+          <p>שתפו מבחן עבר, סיכום או דף נוסחאות במאגר המשותף ועזרו לסטודנטים אחרים.</p>
+        </a>
       </div>
-      <div class="legend">
-        <span class="chip degree">מבחן של התואר</span>
-        <span class="chip management">משותף לחטיבת הניהול</span>
-        <span class="chip all">מבחן קורסי (כל המגמות)</span>
-        <span class="chip holiday-chip">חג / מועד</span>
-      </div>
-      <div class="calendar" id="calendar">
-        <!-- created by schedule.js -->
-      </div>
-    </section>
-
-    <!-- List of the exams, under the calendar -->
-    <section class="card">
-      <h2 id="schedule-title">רשימת המבחנים</h2>
-      <p id="next-exam" class="note"></p>
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>קורס</th>
-              <th>מספר</th>
-              <th>מרצה</th>
-              <th>שייך ל</th>
-              <th>תאריך</th>
-              <th>שעה</th>
-              <th>זמן שנותר</th>
-            </tr>
-          </thead>
-          <tbody id="schedule-body">
-            <tr>
-              <td colspan="7" class="empty-state">בחרו תואר וסמסטר כדי להציג את המבחנים.</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-      <p class="note">מועדי המבחנים מוזנים ומעודכנים על ידי מנהל האתר. תלמידי ניהול מערכות מידע ופוליטיקה וממשל (חטיבת הניהול) רואים גם את המבחנים המשותפים לחטיבה, וכל התארים רואים את המבחנים הקורסיים.</p>
     </section>
   </main>
 
@@ -95,9 +70,6 @@
     <p>ExamPilot · מתארגנים נכון לתקופת המבחנים · קורס טיס, אוניברסיטת בן-גוריון</p>
   </footer>
 
-  <!-- Scripts: data first, then the page code -->
-  <script src="js/data.js"></script>
-  <script src="js/schedule.js"></script>
 </body>
 
 </html>
